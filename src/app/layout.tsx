@@ -1,4 +1,8 @@
-import './globals.css';import Header from '@/components/Header';
-export const metadata={title:'ISACQ Club — FST Fès',description:'Club des élèves ingénieurs ISACQ : Sciences Analytiques, Chimiométrie et Qualimétrie'};
+import './globals.css';import Header from '@/components/Header';import Link from 'next/link';
+export const metadata={title:'ISACQ Club — Site officiel · FST Fès',description:'Le club scientifique de la filière ISACQ — Ingénierie en Sciences Analytiques et Chimiométrie et Qualimétrie, FST Fès. Think. Create. Innovate.',icons:{icon:[{url:'/icon.svg',type:'image/svg+xml'}],apple:'/apple-icon.png'}};
 export default function Root({children}:{children:React.ReactNode}){return <html lang="fr"><body><Header/><main className="max-w-6xl mx-auto px-4 py-8">{children}</main>
-<footer className="bg-[#2e1065] text-white mt-16"><div className="max-w-6xl mx-auto px-4 py-8 flex flex-wrap justify-between gap-4"><div><b>ISACQ CLUB</b><p className="text-sm opacity-80">Cycle d’ingénieur ISACQ · FST Fès</p></div><div className="text-sm">📍 FST Fès · Instagram @isacqclub<p>par BELKOUZ Mohamed</p></div></div></footer></body></html>}
+<footer className="bg-[#1e0845] text-white mt-16"><div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8">
+<div className="flex gap-3 items-start"><img src="/images/logo-isacq.png" alt="Logo ISACQ Club" className="w-20 h-20 rounded-full bg-white object-cover"/><div><b className="text-lg">ISACQ CLUB</b><p className="text-sm opacity-80 mt-1">« Think. Create. Innovate. »<br/>One idea. One team. One future.</p></div></div>
+<div className="text-sm space-y-2"><b>Le club</b><p><Link href="/#club">Présentation & histoire</Link> · <Link href="/#filiere">La filière ISACQ</Link></p><p><Link href="/activites">Événements & activités</Link> · <Link href="/bureau">Bureau 2026–2027</Link> · <Link href="/cellules">Les pôles</Link></p></div>
+<div className="text-sm space-y-2"><b>Contact</b><p>📍 Faculté des Sciences et Techniques de Fès, Université Sidi Mohamed Ben Abdellah</p><p>✉️ clubisacq@gmail.com</p><p>📸 Instagram @isacqclub · 🎵 TikTok @isacq.club</p><p className="opacity-70">Site par BELKOUZ Mohamed</p></div>
+</div></footer></body></html>}

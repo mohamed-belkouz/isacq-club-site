@@ -1,7 +1,20 @@
 @import "tailwindcss";
-body{background:#f6f2ff;color:#241145;font-family:Georgia,serif}
+html{scroll-behavior:smooth}
+body{background:#f6f2ff;color:#241145;font-family:Georgia,'Times New Roman',serif;margin:0}
 .card{background:#fff;border:1px solid #e3d7ff;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(76,29,149,.08)}
-.btn{display:inline-block;background:#6d28d9;color:#fff;padding:12px 22px;border-radius:999px;font-weight:700}
-.btn2{display:inline-block;border:2px solid #6d28d9;color:#6d28d9;padding:10px 20px;border-radius:999px;font-weight:700}
-input,textarea,select{width:100%;border:1px solid #cdbcf5;border-radius:12px;padding:11px;background:#fff}
-label{font-size:.9rem;font-weight:700}
+.btn{display:inline-block;background:linear-gradient(135deg,#7c3aed,#d946ef);color:#fff!important;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(168,85,247,.35)}
+.btn2{display:inline-block;border:2px solid #7c3aed;color:#6d28d9;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:#fff}
+input,textarea,select{width:100%;border:1px solid #cdbcf5;border-radius:12px;padding:11px;background:#fff;margin-top:4px}
+label{font-size:.9rem;font-weight:700;display:block}
+.kicker{letter-spacing:.18em;font-weight:800;font-size:.8rem;text-transform:uppercase;color:#a21caf}
+.h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;line-height:1.15;color:#2e1065}
+.marquee{overflow:hidden;white-space:nowrap;background:#2e1065;color:#f0abfc;padding:12px 0;font-weight:700;border-radius:14px}
+.marquee span{display:inline-block;animation:mq 28s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hero{background:radial-gradient(900px 500px at 85% 10%,rgba(217,70,239,.55),transparent 60%),radial-gradient(700px 500px at 5% 90%,rgba(34,211,238,.28),transparent 60%),linear-gradient(135deg,#1e0845,#4c1d95 55%,#7c3aed);color:#fff;border-radius:32px;overflow:hidden}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:16px;text-align:center}
+.timeline{border-left:3px solid #c4b5fd;padding-left:22px;display:grid;gap:22px}
+.timeline>div{position:relative}
+.timeline>div:before{content:'';position:absolute;left:-31px;top:6px;width:15px;height:15px;border-radius:50%;background:#d946ef;border:3px solid #fff;box-shadow:0 0 0 3px #c4b5fd}
+.gal img{border-radius:18px;height:220px;width:100%;object-fit:cover}
+nav a:hover{color:#f0abfc}
