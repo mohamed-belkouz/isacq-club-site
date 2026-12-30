@@ -1,22 +1,17 @@
 export const cellules=[
-{n:'Projet et Formation',d:'Ateliers, formations et projets scientifiques qui prolongent le cycle ISACQ.',i:'🧪'},
-{n:'Communication',d:'Image du club, réseaux sociaux et relations avec les partenaires.',i:'📣'},
-{n:'Organisation',d:'Logistique des événements, sorties scientifiques et journées du club.',i:'🗂️'},
-{n:'Trésorerie',d:'Budget, sponsoring et suivi financier des activités.',i:'💰'},
-{n:'Média',d:'Photos, vidéos, reels et couverture des moments du club.',i:'🎬'}];
+{n:'Pôle Organisation',d:'La colonne vertébrale des activités du club : planification des événements, logistique, coordination des équipes et bon déroulement de chaque rendez-vous, de la première réunion à la clôture.',i:'📋',resp:'Fatima Ezzahrae Tay'},
+{n:'Pôle Communication',d:'La voix du club : rédaction des annonces, gestion des réseaux sociaux, relation avec les étudiants et les autres clubs, et une image claire et cohérente de tout ce que le club entreprend.',i:'💬',resp:'Ghita Rhozlane'},
+{n:'Pôle Média',d:'L’œil du club : couverture photo et vidéo des activités, design des affiches et des supports visuels, et mémoire visuelle de la vie du club, événement après événement.',i:'🎥',resp:'Maryam El Idrissi'},
+{n:'Pôle Projets & Formation',d:'Le moteur scientifique : organisation des formations et des ateliers, montage des projets collaboratifs et accompagnement des membres dans le développement de leurs compétences techniques.',i:'📚',resp:'Soulaiman Sanour'},
+{n:'Pôle Sponsoring & Trésorerie',d:'Le pilier des moyens : recherche de sponsors et de partenaires, gestion du budget du club et suivi financier transparent de chaque activité.',i:'🤝',resp:'Amal Chkilit'}];
+export const memberPhotos:any={'Ikram Bellaamane':'/images/ikram-bellaamane-bureau.jpg','Zineb El Baachouchi':'/images/zineb-el-baachouchi.jpg','Fatima Ezzahrae Tay':'/images/fatima-ezzahrae-tay.jpg','Ghita Rhozlane':'/images/ghita-rhozlane.jpg','Maryam El Idrissi':'/images/maryam-el-idrissi.jpg','Soulaiman Sanour':'/images/soulaiman-sanour.jpg','Amal Chkilit':'/images/amal-chkilit.jpg'};
+export const memberRoles:any={'Ikram Bellaamane':'👑 Présidente','Zineb El Baachouchi':'🤝 Vice-présidente','Fatima Ezzahrae Tay':'📋 Pôle Organisation','Ghita Rhozlane':'💬 Pôle Communication','Maryam El Idrissi':'🎥 Pôle Média','Soulaiman Sanour':'📚 Pôle Projets & Formation','Amal Chkilit':'🤝 Pôle Sponsoring & Trésorerie'};
 export type Ev={id?:string;slug:string;title:string;description:string;date:string;lieu:string;image_url?:string;categorie?:string};
 export const seedEvents:Ev[]=[
-{slug:'formation-excel-avance',title:'Formation Excel Avancé',description:'Étalonnage des nitrates, LOD / LOQ et résultats d’échantillons, animée par Mme Ouiam Kmich.',date:'2026-10-31',lieu:'Google Meet',categorie:'Formation'},
-{slug:'journee-isacq',title:'Journée ISACQ',description:'Rencontres, ateliers et présentations autour des sciences analytiques, de la chimiométrie et de la qualimétrie.',date:'2026-12-05',lieu:'FST Fès',categorie:'Événement'},
-{slug:'atelier-chromatographie',title:'Atelier Chromatographie GC / HPLC',description:'Découverte pratique des techniques séparatives et de leurs détecteurs.',date:'2027-02-14',lieu:'Laboratoire — FST Fès',categorie:'Atelier'}];
+{slug:'visite-cnesten',title:'🧪 Visite scientifique et technique — CNESTEN, Maâmora',description:'Rassemblement 05h45 à la FST Fès, départ 06h00, arrivée ~09h00, visite en deux groupes, retour 15h00. Carte nationale obligatoire, places limitées, cotisation prioritaire.',date:'2026-11-11',lieu:'CNESTEN, Maâmora',categorie:'Visite'},
+{slug:'formation-excel-avance',title:'📊 Formation Excel Avancé',description:'Étalonnage des nitrates, LOD / LOQ et résultats d’échantillons, animée par Mme Ouiam Kmich.',date:'2026-10-31',lieu:'Google Meet',categorie:'Formation',image_url:'/images/vignette-formation-excel.jpg'},
+{slug:'journee-isacq',title:'Journée Scientifique — Édition 3',description:'Chimiométrie & Intelligence Artificielle, Amphithéâtre A, FST Fès.',date:'2026-04-18',lieu:'FST Fès',categorie:'Événement',image_url:'/images/vignette-journee-scientifique.jpg'}];
 export const seedNews=[
-{slug:'formation-excel-compte-rendu',title:'Formation Excel Avancé — réalisée ✔',excerpt:'Une trentaine de participants pour l’étalonnage des nitrates, LOD / LOQ.',content:'Animée par Mme Ouiam Kmich le samedi 31 octobre 2026 sur Google Meet, devant une trentaine de participants : étalonnage des nitrates, LOD / LOQ et résultats d’échantillons.'},
-{slug:'bienvenue-isacq-club',title:'Bienvenue à ISACQ Club',excerpt:'Le club des élèves ingénieurs du cycle ISACQ à la FST Fès.',content:'Nous réalisons des expériences de nos propres mains, nous comprenons comment la matière fonctionne, et nous découvrons le monde du laboratoire ensemble, étape par étape.'}];
-export const seedMembers=[
-{name:'Ikram Bellaamane',role:'Présidente',cellule:'Bureau'},
-{name:'Zineb El Baachouchi',role:'Vice-présidente',cellule:'Bureau'},
-{name:'Amal Chkilit',role:'Sponsoring & Trésorerie',cellule:'Trésorerie'},
-{name:'Fatima Ezzahrae Tay',role:'Membre du bureau',cellule:'Bureau'},
-{name:'Ghita Rhozlane',role:'Membre du bureau',cellule:'Bureau'},
-{name:'Maryam El Idrissi',role:'Membre du bureau',cellule:'Bureau'},
-{name:'Soulaiman Sanour',role:'Membre du bureau',cellule:'Bureau'}];
+{slug:'visite-cnesten',title:'🧪 Visite CNESTEN — Maâmora',excerpt:'Inscriptions ouvertes — mercredi 11 novembre 2026, places limitées.',content:'Rassemblement à 05h45 à la FST Fès, départ à 06h00, arrivée vers 09h00, retour à 15h00. Carte nationale obligatoire.'},
+{slug:'formation-excel-compte-rendu',title:'Formation Excel Avancé — réalisée ✔',excerpt:'Une trentaine de participants pour l’étalonnage des nitrates, LOD / LOQ.',content:'Animée par Mme Ouiam Kmich le samedi 31 octobre 2026 sur Google Meet.'}];
+export const seedMembers=Object.keys(memberPhotos).map(name=>({name,role:memberRoles[name],cellule:'Bureau 2026–2027',image_url:memberPhotos[name]}));
