@@ -1,0 +1,40 @@
+create extension if not exists pgcrypto;
+create table if not exists public.profiles(id uuid primary key references auth.users(id) on delete cascade,email text,role text not null default 'customer' check(role in('customer','admin')),created_at timestamptz default now());
+create table if not exists public.events(id uuid primary key default gen_random_uuid(),slug text unique not null,title text not null,description text,date date,lieu text,categorie text,image_url text,created_at timestamptz default now());
+create table if not exists public.news(id uuid primary key default gen_random_uuid(),slug text unique not null,title text not null,excerpt text,content text,image_url text,created_at timestamptz default now());
+create table if not exists public.members(id uuid primary key default gen_random_uuid(),name text not null,role text,cellule text,image_url text,created_at timestamptz default now());
+create table if not exists public.inscriptions(id uuid primary key default gen_random_uuid(),event_slug text,event_title text,nom text not null,email text not null,telephone text,filiere text,message text,user_id uuid references auth.users(id),created_at timestamptz default now());
+create table if not exists public.messages(id uuid primary key default gen_random_uuid(),nom text,email text,sujet text,message text,created_at timestamptz default now());
+create or replace function public.is_admin() returns boolean language sql security definer stable as $$ select exists(select 1 from public.profiles where id=auth.uid() and role='admin') $$;
+create or replace function public.handle_new_user() returns trigger language plpgsql security definer as $$ begin insert into public.profiles(id,email) values(new.id,new.email) on conflict(id) do nothing; return new; end $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
+alter table public.profiles enable row level security; alter table public.events enable row level security; alter table public.news enable row level security;
+alter table public.members enable row level security; alter table public.inscriptions enable row level security; alter table public.messages enable row level security;
+-- GRANTS (RLS alone is not enough)
+grant usage on schema public to anon,authenticated,service_role;
+grant select on public.events,public.news,public.members to anon,authenticated;
+grant insert on public.inscriptions,public.messages to anon,authenticated;
+grant select,insert,update on public.profiles to authenticated;
+grant select on public.inscriptions to authenticated;
+grant select,insert,update,delete on public.events,public.news,public.members,public.inscriptions,public.messages,public.profiles to authenticated;
+grant select,insert,update,delete on all tables in schema public to service_role;
+grant execute on function public.is_admin() to anon,authenticated,service_role;
+-- POLICIES
+drop policy if exists p_events_read on public.events; create policy p_events_read on public.events for select to anon,authenticated using(true);
+drop policy if exists p_events_admin on public.events; create policy p_events_admin on public.events for all to authenticated using(public.is_admin()) with check(public.is_admin());
+drop policy if exists p_news_read on public.news; create policy p_news_read on public.news for select to anon,authenticated using(true);
+drop policy if exists p_news_admin on public.news; create policy p_news_admin on public.news for all to authenticated using(public.is_admin()) with check(public.is_admin());
+drop policy if exists p_members_read on public.members; create policy p_members_read on public.members for select to anon,authenticated using(true);
+drop policy if exists p_members_admin on public.members; create policy p_members_admin on public.members for all to authenticated using(public.is_admin()) with check(public.is_admin());
+drop policy if exists p_ins_insert on public.inscriptions; create policy p_ins_insert on public.inscriptions for insert to anon,authenticated with check(user_id is null or user_id=auth.uid());
+drop policy if exists p_ins_read on public.inscriptions; create policy p_ins_read on public.inscriptions for select to authenticated using(public.is_admin() or user_id=auth.uid());
+drop policy if exists p_ins_admin on public.inscriptions; create policy p_ins_admin on public.inscriptions for update,delete to authenticated using(public.is_admin());
+drop policy if exists p_msg_insert on public.messages; create policy p_msg_insert on public.messages for insert to anon,authenticated with check(true);
+drop policy if exists p_msg_admin on public.messages; create policy p_msg_admin on public.messages for select,update,delete to authenticated using(public.is_admin());
+drop policy if exists p_prof_own on public.profiles; create policy p_prof_own on public.profiles for select to authenticated using(id=auth.uid() or public.is_admin());
+drop policy if exists p_prof_update on public.profiles; create policy p_prof_update on public.profiles for update to authenticated using(id=auth.uid() and role='customer') with check(id=auth.uid() and role='customer');
+-- STORAGE bucket club-images
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('club-images','club-images',true,5242880,array['image/jpeg','image/png','image/webp','image/gif','image/avif']) on conflict(id) do update set public=true;
+drop policy if exists "club images read" on storage.objects; create policy "club images read" on storage.objects for select to anon,authenticated using(bucket_id='club-images');
+drop policy if exists "club images admin" on storage.objects; create policy "club images admin" on storage.objects for insert,update,delete to authenticated with check(bucket_id='club-images' and public.is_admin());
