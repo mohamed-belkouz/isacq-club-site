@@ -1,0 +1,1 @@
+import {cellules} from '@/lib/data';export default function P(){return <div><h1 className="text-4xl font-bold mb-6">Nos cellules</h1><div className="grid md:grid-cols-2 gap-5">{cellules.map(c=><div key={c.n} className="card"><div className="text-4xl">{c.i}</div><h2 className="text-2xl font-bold my-2">{c.n}</h2><p>{c.d}</p></div>)}</div></div>}
