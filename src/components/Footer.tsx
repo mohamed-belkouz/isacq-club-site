@@ -7,28 +7,28 @@ const cols: { title: string; links: [string, string][] }[] = [
   {
     title: 'Le Club',
     links: [
-      ['Présentation & histoire', '/#club'],
+      ['Présentation & histoire', '/club'],
       ['Bureau 2026–2027', '/bureau'],
       ['Les pôles', '/cellules'],
-      ['Actualités', '/actualites'],
+      ['Partenaires', '/club#partenaires'],
     ],
   },
   {
     title: 'La Filière',
     links: [
-      ['Découvrir ISACQ', '/#filiere'],
-      ['Sciences analytiques', '/#filiere'],
-      ['Chimiométrie & IA', '/#filiere'],
-      ['Qualimétrie', '/#filiere'],
+      ['Découvrir ISACQ', '/filiere'],
+      ['Analyser', '/filiere#analyser'],
+      ['Traiter les données', '/filiere#donnees'],
+      ['Garantir la qualité', '/filiere#qualite'],
     ],
   },
   {
     title: 'Activités',
     links: [
       ['Événements & activités', '/activites'],
-      ["S'inscrire à un événement", '/activites'],
+      ['Actualités', '/actualites'],
+      ['Galerie', '/galerie'],
       ['Nous contacter', '/contact'],
-      ['Mon espace', '/compte'],
     ],
   },
 ];
