@@ -47,7 +47,7 @@ export default function Home() {
 
       <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
         {([[2023, '', 'Année de création'], [5, '', 'Pôles du club'], [7, '', 'Membres du bureau'], [3, '', 'Éditions de la Journée Scientifique'], [35, ' + PFE', 'Modules du cycle ISACQ'], [900, '+', 'Abonnés sur Instagram']] as [number, string, string][]).map((s) => (
-          <div key={s[2]} className="card"><b className="text-4xl text-purple-800 block" data-count={s[0]} data-suffix={s[1]}>0</b><span className="text-sm">{s[2]}</span></div>
+          <div key={s[2]} className="card"><b className="text-4xl text-purple-800 block" data-count={s[0]} data-suffix={s[1]}>{s[0]}{s[1]}</b><span className="text-sm">{s[2]}</span></div>
         ))}
       </section>
 
