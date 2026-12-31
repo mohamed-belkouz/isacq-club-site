@@ -1,3 +1,6 @@
+import { pageMeta } from '@/lib/seo';
+const _m = pageMeta('Site officiel', "Site officiel de l'ISACQ Club, le club scientifique de la filière ISACQ à la Faculté des Sciences et Techniques de Fès : activités, formations, Journée Scientifique, bureau et actualités. Think. Create. Innovate.", '/');
+export const metadata = { ..._m, title: { absolute: 'ISACQ Club — Site officiel · FST Fès' } };
 import Link from 'next/link';
 import { Events } from '@/components/Lists';
 
