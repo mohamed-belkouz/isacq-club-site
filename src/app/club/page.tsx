@@ -1,3 +1,5 @@
+import { pageMeta } from '@/lib/seo';
+export const metadata = pageMeta('Le Club', "Découvrez l'ISACQ Club de la FST Fès : qui sommes-nous, mot de la Présidente, histoire depuis 2023, domaines scientifiques, Journée Scientifique et partenaires.", '/club');
 import Link from 'next/link';
 
 const domaines = [
@@ -101,9 +103,9 @@ export default function Club() {
           des chercheurs et des professionnels.
         </p>
         <div className="grid md:grid-cols-3 gap-5 mt-6">
-          <div className="card"><img src="/images/vignette-journee-scientifique.jpg" className="rounded-xl h-40 w-full object-cover mb-3" alt="" /><b className="text-fuchsia-700">Édition 1 · 9 décembre 2023</b><h3 className="font-bold text-lg">La première</h3><p>Amphithéâtre F, FST Fès. Quelques mois après la création du club, la première Journée Scientifique pose les fondations.</p></div>
-          <div className="card"><img src="/images/photo-js-table-ronde-2025.jpg" className="rounded-xl h-40 w-full object-cover mb-3" alt="" /><b className="text-fuchsia-700">Édition 2 · 12 avril 2025</b><h3 className="font-bold text-lg">La confirmation</h3><p>Amphithéâtre B, FST Fès. La deuxième édition confirme le rendez-vous et élargit le public.</p></div>
-          <div className="card"><img src="/images/photo-js3-2026.jpg" className="rounded-xl h-40 w-full object-cover mb-3" alt="" /><b className="text-fuchsia-700">Édition 3 · 18 avril 2026</b><h3 className="font-bold text-lg">Chimiométrie &amp; Intelligence Artificielle</h3><p>Amphithéâtre A, FST Fès. La troisième édition — le « Science Day » du club. La quatrième édition se prépare avec le bureau 2026–2027.</p></div>
+          <div className="card"><img src="/images/vignette-journee-scientifique.jpg" className="rounded-xl h-40 w-full object-cover mb-3" alt="Journée Scientifique ISACQ Club, édition 1" /><b className="text-fuchsia-700">Édition 1 · 9 décembre 2023</b><h3 className="font-bold text-lg">La première</h3><p>Amphithéâtre F, FST Fès. Quelques mois après la création du club, la première Journée Scientifique pose les fondations.</p></div>
+          <div className="card"><img src="/images/photo-js-table-ronde-2025.jpg" className="rounded-xl h-40 w-full object-cover mb-3" alt="Journée Scientifique ISACQ Club, édition 2" /><b className="text-fuchsia-700">Édition 2 · 12 avril 2025</b><h3 className="font-bold text-lg">La confirmation</h3><p>Amphithéâtre B, FST Fès. La deuxième édition confirme le rendez-vous et élargit le public.</p></div>
+          <div className="card"><img src="/images/photo-js3-2026.jpg" className="rounded-xl h-40 w-full object-cover mb-3" alt="Journée Scientifique ISACQ Club, édition 3" /><b className="text-fuchsia-700">Édition 3 · 18 avril 2026</b><h3 className="font-bold text-lg">Chimiométrie &amp; Intelligence Artificielle</h3><p>Amphithéâtre A, FST Fès. La troisième édition — le « Science Day » du club. La quatrième édition se prépare avec le bureau 2026–2027.</p></div>
         </div>
       </section>
 
