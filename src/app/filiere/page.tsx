@@ -1,3 +1,5 @@
+import { pageMeta } from '@/lib/seo';
+export const metadata = pageMeta('La Filière ISACQ', 'La filière ISACQ à la FST Fès — Ingénierie en Sciences Analytiques et Chimiométrie et Qualimétrie : analyser, traiter les données, garantir la qualité. Cycle, programme et débouchés.', '/filiere');
 import Link from 'next/link';
 
 const objectifs = [
