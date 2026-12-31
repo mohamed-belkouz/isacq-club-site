@@ -118,7 +118,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} ISACQ Club — FST Fès. Site par BELKOUZ Mohamed.</p>
+          <p>© 2027 ISACQ Club — Site par BELKOUZ Mohamed</p>
           <p className="footer-bottom-links">
             <Link href="/compte">Mon espace</Link>
             <span aria-hidden="true">·</span>
