@@ -1,3 +1,5 @@
+import { pageMeta } from '@/lib/seo';
+export const metadata = pageMeta('Le Bureau', "Le bureau 2026–2027 de l'ISACQ Club à la FST Fès : présidente, vice-présidente et responsables des pôles du club.", '/bureau');
 import { Members } from '@/components/Lists';
 
 const presidents = [
