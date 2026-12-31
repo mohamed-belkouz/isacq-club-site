@@ -74,11 +74,14 @@ export default function Home() {
         <p className="mt-6"><Link className="btn" href="/activites">Toutes les activités</Link></p>
       </section>
 
-      <section className="hero p-10 md:p-16 text-center !bg-[#1c1430] text-white">
-        <p className="kicker justify-center !text-fuchsia-200">Rejoindre</p>
-        <h2 className="text-3xl md:text-5xl font-extrabold my-4">Une idée, une équipe, un avenir</h2>
+      <section className="cta-dark">
+        <p className="kicker">Rejoindre</p>
+        <h2>Une idée, une équipe, un avenir</h2>
         <p className="max-w-2xl mx-auto">Étudiant·e à la FST de Fès ? Rejoignez un pôle, proposez un projet, ou participez simplement à la prochaine activité du club.</p>
-        <Link href="/contact" className="btn mt-7">Nous contacter</Link>
+        <div className="flex flex-wrap justify-center gap-3 mt-6">
+          <a href="https://chat.whatsapp.com/C0DWdga2loGDlAdWoZ1ein" target="_blank" rel="noreferrer" className="btn-wa">💬 Rejoindre sur WhatsApp</a>
+          <Link href="/contact" className="btn-light">Nous contacter</Link>
+        </div>
       </section>
     </div>
   );
