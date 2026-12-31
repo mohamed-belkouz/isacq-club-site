@@ -1,13 +1,56 @@
-'use client';import {useEffect,useState} from 'react';import {useParams} from 'next/navigation';import {supabase} from '@/lib/supabase';import {seedEvents} from '@/lib/data';
-export default function P(){const {slug}=useParams();const [ev,setEv]=useState<any>(seedEvents.find(e=>e.slug===slug));const [msg,setMsg]=useState('');
-useEffect(()=>{if(supabase)supabase.from('events').select('*').eq('slug',slug).maybeSingle().then(({data})=>{if(data)setEv(data)})},[slug]);
-async function submit(e:any){e.preventDefault();const f=new FormData(e.target);const row={event_slug:String(slug),event_title:ev?.title||String(slug),nom:f.get('nom'),email:f.get('email'),telephone:f.get('telephone'),filiere:f.get('filiere'),message:f.get('message')};
-if(!supabase){setMsg('Mode démo : configurez Supabase pour enregistrer.');return}
-const {data:{user}}=await supabase.auth.getUser();const {error}=await supabase.from('inscriptions').insert({...row,user_id:user?.id||null});
-setMsg(error?('Erreur : '+error.message):'Inscription enregistrée ✔ Merci !');if(!error)e.target.reset()}
-if(!ev)return <p>Événement introuvable.</p>;
-return <div className="grid md:grid-cols-2 gap-8"><article className="card">{ev.image_url&&<img src={ev.image_url} className="rounded-xl mb-4 w-full" alt=""/>}<h1 className="text-3xl font-bold">{ev.title}</h1><p className="my-3">{ev.description}</p><p>📅 {ev.date}</p><p>📍 {ev.lieu}</p></article>
-<form onSubmit={submit} className="card space-y-3"><h2 className="text-2xl font-bold">Inscription</h2>
-<label>Nom complet<input name="nom" required/></label><label>Email<input name="email" type="email" required/></label>
-<label>Téléphone<input name="telephone"/></label><label>Filière / niveau<input name="filiere" placeholder="ISACQ S3…"/></label>
-<label>Message<textarea name="message"/></label><button className="btn w-full">S’inscrire</button>{msg&&<p className="font-bold text-purple-800">{msg}</p>}</form></div>}
+'use client';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { supabase } from '@/lib/supabase';
+import { seedEvents } from '@/lib/data';
+
+export default function EventDetail() {
+  const { slug } = useParams();
+  const [ev, setEv] = useState<any>(seedEvents.find((e) => e.slug === slug));
+
+  useEffect(() => {
+    if (supabase)
+      supabase.from('events').select('*').eq('slug', slug).maybeSingle().then(({ data }) => {
+        if (data) setEv((prev: any) => ({ ...prev, ...data, image_url: data.image_url || prev?.image_url, instagram_url: data.instagram_url || prev?.instagram_url }));
+      });
+  }, [slug]);
+
+  if (!ev)
+    return (
+      <div className="card text-center">
+        <p className="text-xl font-bold">Événement introuvable.</p>
+        <Link className="btn mt-5" href="/activites">← Retour aux activités</Link>
+      </div>
+    );
+
+  return (
+    <div className="space-y-8">
+      <p><Link className="font-bold text-purple-800 underline" href="/activites">← Toutes les activités</Link></p>
+      <article className="card !p-0 overflow-hidden">
+        {ev.image_url && (
+          <div className="bg-[#f3edff]">
+            <img src={ev.image_url} alt={ev.title} className="w-full max-h-[560px] object-contain" />
+          </div>
+        )}
+        <div className="p-6 md:p-10">
+          <p className="kicker">{ev.categorie || 'Activité'}</p>
+          <h1 className="text-3xl md:text-4xl font-bold my-3">{ev.title}</h1>
+          <div className="flex flex-wrap gap-3 my-5">
+            {ev.date && <span className="card !py-2 !px-4 font-bold">📅 {ev.date}</span>}
+            {ev.lieu && <span className="card !py-2 !px-4 font-bold">📍 {ev.lieu}</span>}
+          </div>
+          <h2 className="text-xl font-bold text-purple-900 mb-2">Description</h2>
+          <p className="text-lg leading-relaxed max-w-4xl">{ev.description}</p>
+          <div className="flex flex-wrap gap-3 mt-8">
+            {ev.instagram_url && (
+              <a className="btn" target="_blank" rel="noreferrer" href={ev.instagram_url}>📸 Voir sur Instagram</a>
+            )}
+            <a className="btn2" target="_blank" rel="noreferrer" href="https://chat.whatsapp.com/C0DWdga2loGDlAdWoZ1ein">💬 WhatsApp du club</a>
+            <Link className="btn2" href="/contact">Nous contacter</Link>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
