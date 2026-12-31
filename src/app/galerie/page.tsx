@@ -1,3 +1,5 @@
+import { pageMeta } from '@/lib/seo';
+export const metadata = pageMeta('Galerie', "Galerie photos de l'ISACQ Club à la FST Fès : Journée Scientifique, formations, visites industrielles et actions sociales.", '/galerie');
 const photos: [string, string][] = [
   ['/images/photo-js3-2026.jpg', 'Journée Scientifique 2026'],
   ['/images/photo-js-table-ronde-2025.jpg', 'Table ronde 2025'],
