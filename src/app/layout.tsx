@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     'chimiométrie', 'qualimétrie', 'Journée Scientifique ISACQ',
     'club scientifique Fès', 'Université Sidi Mohamed Ben Abdellah',
   ],
+  verification: { google: 'fjKMXeGzDvz95MPyG4b_7t3dIPZv3AhfxyPp6PxBMz8' },
   authors: [{ name: 'BELKOUZ Mohamed' }],
   creator: 'BELKOUZ Mohamed',
   alternates: { canonical: '/' },
