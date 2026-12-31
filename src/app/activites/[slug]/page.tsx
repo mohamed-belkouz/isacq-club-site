@@ -29,7 +29,7 @@ export default function EventDetail() {
       <p><Link className="font-bold text-purple-800 underline" href="/activites">← Toutes les activités</Link></p>
       <article className="card !p-0 overflow-hidden">
         {ev.image_url && (
-          <img src={ev.image_url} alt={ev.title} style={{objectPosition:({ 'formation-python':'50% 32%','alumni-meeting':'50% 35%','visite-cnesten':'50% 82%','job-day-future-leaders':'50% 30%','analyse-sensorielle':'50% 40%' } as any)[ev.slug]||'50% 50%'}} className="w-full h-[380px] md:h-[520px] object-cover" />
+          <img src={ev.image_url} alt={ev.title} style={{objectPosition:({ 'formation-python':'50% 32%','alumni-meeting':'50% 28%','visite-cnesten':'50% 68%','job-day-future-leaders':'50% 40%','analyse-sensorielle':'50% 22%','qualite-innovation-2025':'50% 38%','action-sociale-2025':'50% 45%','formation-excel-avance':'60% 30%','journee-isacq':'50% 50%' } as any)[ev.slug]||'50% 50%'}} className="w-full h-[380px] md:h-[520px] object-cover" />
         )}
         <div className="p-6 md:p-10">
           <p className="kicker">{ev.categorie || 'Activité'}</p>
