@@ -1,3 +1,5 @@
+import { pageMeta } from '@/lib/seo';
+export const metadata = pageMeta('Les Pôles du club', "Les cinq pôles de l'ISACQ Club à la FST Fès : Organisation, Communication, Média, Projets & Formation, Sponsoring & Trésorerie.", '/cellules');
 import {cellules} from '@/lib/data';import Link from 'next/link';
 export default function P(){return <div><p className="kicker">🧩 L’organisation</p><h1 className="h2 my-3">Les Pôles</h1><p className="mb-8 max-w-3xl">Cinq pôles complémentaires portent l’ensemble des activités du club. Chacun est conduit par un membre du bureau et ouvert aux étudiants qui souhaitent s’y investir.</p>
 <div className="grid md:grid-cols-2 gap-5">{cellules.map(c=><div key={c.n} className="card"><div className="text-4xl">{c.i}</div><h2 className="text-2xl font-bold my-2">{c.n}</h2><p>{c.d}</p><p className="mt-3 font-bold text-purple-800">{c.resp}</p><p className="text-xs opacity-70">Responsable du pôle</p></div>)}
