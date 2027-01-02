@@ -4,7 +4,12 @@ import { useEffect, useState } from 'react';
 export default function ThemeToggle() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    setDark(document.documentElement.classList.contains('dark'));
+    // Default is light: dark only if the user previously chose it.
+    let saved: string | null = null;
+    try { saved = localStorage.getItem('isacq-theme'); } catch {}
+    const isDark = saved === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    setDark(isDark);
   }, []);
   function toggle() {
     const next = !document.documentElement.classList.contains('dark');
