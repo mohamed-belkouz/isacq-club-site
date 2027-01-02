@@ -88,7 +88,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: "(function(){try{var t=localStorage.getItem('isacq-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()" }} />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){try{if(localStorage.getItem('isacq-theme')==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark')}catch(e){document.documentElement.classList.remove('dark')}})()" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Fx /><Header />
         <main className="max-w-7xl mx-auto px-5 py-10">{children}</main>
